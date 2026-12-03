@@ -33,13 +33,41 @@ def show_ai_energy_advisor():
     # TAB 1: MY 10 TIPS
     # --------------------------------
     with tab1:
-        st.subheader("Your 10 Energy-Saving Tips")
-        tips = generate_tips(data)
 
-        for number, tip in enumerate(tips, 1): #enumerate-auto counter for tips starting at 1
-            st.write(f"**{number}. {tip['appliance']}"
-                     f"({tip['percentage']:.1f}% of usage)**") #"**text**"-makes text bold
-            st.write(tip["tip"])
+        st.subheader("Your Personalized Energy-Saving Tips")
+        tips = generate_tips(data)
+        if not tips:
+            st.info("No energy-saving recommendations available.")
+        for number, tip in enumerate(tips, 1):
+            with st.container(border=True):
+                col1, col2 = st.columns([3, 1])
+                with col1:
+                    st.markdown(
+                        f"### {number}. {tip['appliance']}"
+                    )
+
+                with col2:
+                    if tip["priority"] == "High":
+                        st.error("High Priority")
+                    elif tip["priority"] == "Medium":
+                        st.warning("Medium Priority")
+                    elif tip["priority"] == "Low":
+                        st.info("Low Priority")
+                    else:
+                        st.success("General Tip")
+
+                st.write(tip["reason"])
+
+                st.markdown(
+                    f"**Recommendation:** {tip['tip']}"
+                )
+
+                if tip["appliance"] != "General":
+
+                    st.caption(
+                        f"Daily consumption: "
+                        f"{tip['daily_kwh']:.2f} kWh"
+                    )
 
     # --------------------------------
     # TAB 2: ASK AI
@@ -85,7 +113,7 @@ def show_ai_energy_advisor():
                             "content": answer
                         })
                     except requests.exceptions.RequestException as error: #catches any ollama errors
-                        st.error("Could not connect to Ollama: {error} ")
+                        st.error(f"Could not connect to Ollama: {error} ")
                     except Exception as error: #catches errors inside ask_AI or any python bugs
                         st.error(f"Something went wrong: {error}") #display exact error
 
@@ -121,7 +149,7 @@ def show_ai_energy_advisor():
         new_daily=original_daily - daily_saving
         new_monthly=new_daily * 30
 
-        rate = 65.50 #jps estimate rate
+        rate = 55.50 #jps estimate rate
         saving_amount = monthly_saving * rate
 
         col1, col2, col3 = st.columns(3)

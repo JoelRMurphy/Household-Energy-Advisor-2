@@ -65,105 +65,262 @@ def retrieve_information(question):
             })
     return results
 
-# Generate 10 energy saving tips
-def generate_tips(data):
-    tips=[]
-    for index, appliance in data.iterrows(): #python expect two results so index placeholder for second variable
-        name=appliance ["name"].lower()
-        percentage= appliance["percentage"]
-        appliance_tips= []
+# Generate personalized energy-saving tips
+def generate_tips(data, max_tips=10):
+    tips = []
+    if data.empty:
+        return tips
 
+    # Sort appliances by highest energy consumption
+    data = data.sort_values(
+        "daily_kwh",
+        ascending=False
+    )
+
+    for index, appliance in data.iterrows():
+        name = str(appliance["name"]).lower()
+
+        percentage = float(appliance["percentage"])
+        daily_kwh = float(appliance["daily_kwh"])
+
+        # Get actual operating hours
+        hours = float(appliance["hours"])
+
+        appliance_tips = []
+
+        # --------------------------------
+        # AIR CONDITIONER
+        # --------------------------------
         if "air conditioner" in name or name == "ac":
-            appliance_tips=[
-                "Reduce unnecessary air conditioning hours.",
-                "Set a comfortable temperature.",
-                "Clean air conditioner filters regularly.",
-                "Keep doors and windows closed.",
-                "Use fans to improve air circulation."
-            ]
+            if hours >= 8:
+                appliance_tips.append(
+                    "Your air conditioner operates for "
+                    f"{hours:.1f} hours daily. Consider reducing "
+                    "unnecessary operating hours."
+                )
+            if percentage >= 20:
+                appliance_tips.append(
+                    "Your air conditioner contributes "
+                    f"{percentage:.1f}% of household electricity "
+                    "usage. Keep doors and windows closed "
+                    "while cooling."
+                )
 
+            appliance_tips.append(
+                "Clean air conditioner filters regularly "
+                "to maintain efficient operation."
+            )
+
+        # --------------------------------
+        # REFRIGERATOR
+        # --------------------------------
         elif "refrigerator" in name or "fridge" in name:
-            appliance_tips=[
-                "Avoid opening the refrigerator unnecessarily.",
-                "Check refrigerator door seals.",
-                "Allow sufficient ventilation around the fridge.",
-                "Avoid placing hot food inside.",
-                "Check the refrigerator temperature setting."
-            ]
 
+            if percentage >= 20:
+                appliance_tips.append(
+                    "Your refrigerator accounts for "
+                    f"{percentage:.1f}% of household usage. "
+                    "Check door seals and avoid opening "
+                    "the door unnecessarily."
+                )
+
+            appliance_tips.append(
+                "Allow sufficient ventilation around "
+                "your refrigerator."
+            )
+
+        # --------------------------------
+        # TELEVISION
+        # --------------------------------
         elif "television" in name or name == "tv":
-            appliance_tips=[
-                "Turn off televisions when nobody is watching.",
-                "Avoid unnecessary standby operation."
-            ]
+            if hours >= 6:
+                appliance_tips.append(
+                    f"Your television operates for {hours:.1f} "
+                    "hours daily. Reduce unnecessary viewing "
+                    "time and switch it off when not in use."
+                )
 
+            appliance_tips.append(
+                "Avoid leaving your television on standby "
+                "unnecessarily."
+            )
+
+        # --------------------------------
+        # WASHING MACHINE
+        # --------------------------------
         elif "washing machine" in name:
-            appliance_tips=[
-                "Wash full loads when practical.",
+
+            appliance_tips = [
+                "Wash full loads where practical.",
                 "Use cold-water washing cycles when suitable."
             ]
 
-        elif "light" in name:
-            appliance_tips=[
-                "Replace inefficient light bulbs with LED bulbs.",
-                "Turn off lights in empty rooms."
-            ]
+        # --------------------------------
+        # LIGHTING
+        # --------------------------------
+        elif "light" in name or "bulb" in name:
+            if hours >= 8:
+                appliance_tips.append(
+                    f"Your lighting operates for {hours:.1f} "
+                    "hours daily. Turn off lights in "
+                    "unoccupied rooms."
+                )
 
+            appliance_tips.append(
+                "Replace inefficient bulbs with LED bulbs."
+            )
+
+        # --------------------------------
+        # ELECTRIC IRON
+        # --------------------------------
         elif "iron" in name:
-            appliance_tips= [
+
+            appliance_tips = [
                 "Iron several clothing items in one session.",
                 "Unplug the iron after use."
             ]
 
+        # --------------------------------
+        # FAN
+        # --------------------------------
         elif "fan" in name:
-            appliance_tips=[
-                "Turn off fans in unoccupied rooms.",
-                "Use fans to improve air circulation."
-            ]
+            if hours >= 8:
+                appliance_tips.append(
+                    f"Your fan operates for {hours:.1f} hours "
+                    "daily. Switch it off when the room "
+                    "is unoccupied."
+                )
 
+            appliance_tips.append(
+                "Use fans to improve air circulation "
+                "and comfort."
+            )
+
+        # --------------------------------
+        # WATER HEATER
+        # --------------------------------
         elif "water heater" in name:
-
-            appliance_tips=[
+            appliance_tips = [
                 "Avoid heating water unnecessarily.",
                 "Use appropriate water temperature settings."
             ]
+
+        # --------------------------------
+        # OTHER APPLIANCES
+        # --------------------------------
+        else:
+
+            appliance_tips = [
+                "Switch off this appliance when it is "
+                "not needed.",
+                "Check whether the appliance has "
+                "energy-saving settings."
+            ]
+
+        # --------------------------------
+        # DETERMINE PRIORITY
+        # --------------------------------
+        if percentage >= 30:
+            priority = "High"
+
+            reason = (
+                f"This appliance accounts for "
+                f"{percentage:.1f}% of your household "
+                "electricity consumption."
+            )
+
+        elif percentage >= 15:
+            priority = "Medium"
+
+            reason = (
+                f"This appliance contributes "
+                f"{percentage:.1f}% of your household "
+                "electricity consumption."
+            )
+
+        else:
+            priority = "Low"
+
+            reason = (
+                f"This appliance contributes "
+                f"{percentage:.1f}% of your household "
+                "electricity consumption."
+            )
+
+        # --------------------------------
+        # STORE PERSONALIZED RECOMMENDATIONS
+        # --------------------------------
         for tip in appliance_tips:
+
             tips.append({
                 "appliance": appliance["name"],
-                "percentage":percentage,
+                "percentage": percentage,
+                "daily_kwh": daily_kwh,
+                "priority": priority,
+                "reason": reason,
                 "tip": tip
             })
 
-    tips.sort(key=lambda x:x["percentage"],reverse=True)#sort by electricity contribution
-                                                        #reverse=True- highest first
-    unique_tips=[]
-    seen=set() #made as a set to prevent duplicates
-    for tip in tips:
-        if tip["tip"] not in seen:
-            unique_tips.append(tip)
-            seen.add(tip["tip"])
+    # --------------------------------
+    # SORT BY HIGHEST CONSUMPTION
+    # --------------------------------
+    tips.sort(
+        key=lambda x: x["percentage"],
+        reverse=True
+    )
 
+    # --------------------------------
+    # REMOVE DUPLICATES
+    # --------------------------------
+    unique_tips = []
+    seen = set()
+
+    for tip in tips:
+
+        key = (
+            tip["appliance"].lower(),
+            tip["tip"].lower()
+        )
+
+        if key not in seen:
+            unique_tips.append(tip)
+            seen.add(key)
+
+    # --------------------------------
+    # ADD GENERAL TIPS IF NECESSARY
+    # --------------------------------
     general_tips = [
-        "Switch off appliances when not needed.",
-        "Monitor your electricity consumption weekly.",
-        "Maintain appliances regularly.",
-        "Compare energy labels before buying appliances.",
-        "Monitor your highest-consuming appliances."
+        "Monitor your household electricity "
+        "consumption regularly.",
+
+        "Switch off appliances when they "
+        "are not needed.",
+
+        "Maintain household appliances regularly.",
+
+        "Compare energy labels before purchasing "
+        "new appliances."
     ]
-    for tip in general_tips: #loop through general_tips list
-        if len(unique_tips)>= 10: #stops if 10 tips gathered
+
+    for general_tip in general_tips:
+        if len(unique_tips) >= max_tips:
             break
 
-        if tip not in seen:
-            unique_tips.append({
-                "appliance": "General",
-                "percentage": 0,
-                "tip":tip
-            })
-            seen.add(tip)
-    return unique_tips
+        unique_tips.append({
+            "appliance": "General",
+            "percentage": 0,
+            "daily_kwh": 0,
+            "priority": "General",
+            "reason": (
+                "This recommendation can help "
+                "improve overall household energy efficiency."
+            ),
+            "tip": general_tip
+        })
 
-#call ollama using Retrieval Augmented Generation(RAG)
+    return unique_tips[:max_tips]
+
+
 def ask_ai(question, data, daily_usage, monthly_usage):
     knowledge = retrieve_information(question)
 
