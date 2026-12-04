@@ -2,3 +2,8 @@ streamlit
 pandas
 scikit-learn
 requests
+ollama 
+easyocr
+opencv-python-headless
+pillow
+
