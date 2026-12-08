@@ -5,6 +5,7 @@ from screens.appliance_manager import show_appliance_manager
 from screens.energy_dashboard import show_energy_dashboard
 from screens.energy_calculator import show_energy_calculator
 from screens.AI_energy_advisor import show_ai_energy_advisor
+from screens.bill_tracker import show_bill_tracker
 # -----------------------------------
 # APPLICATION CONFIGURATION
 # -----------------------------------
@@ -32,6 +33,7 @@ menu=st.sidebar.radio(
     ["Home",
      "Energy Dashboard",
      "Appliance Manager",
+     "Monthly JPS Bills",
      "Energy Calculator",
      "AI Energy Advisor"]
 )
@@ -46,6 +48,9 @@ elif menu == "Energy Dashboard":
 
 elif menu == "Appliance Manager":
     show_appliance_manager()
+
+elif menu == "Monthly JPS Bills":
+    show_bill_tracker()
 
 elif menu == "Energy Calculator":
     show_energy_calculator()
