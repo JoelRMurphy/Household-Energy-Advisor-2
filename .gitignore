@@ -1,0 +1,25 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Local configurations
+.vscode/
+.agents/
+
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# Temporary files
+*.log
+*.tmp
+
+# Private household data
+data/smartadvisor.json
+

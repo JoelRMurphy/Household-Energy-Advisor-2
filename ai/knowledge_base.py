@@ -114,5 +114,105 @@ appliance_energy_knowledge = [
         and monitor appliances responsible for the
         greatest share of your electricity consumption.
         """
-    }
+    },
+    
+    {
+    "topic": "Understanding Electricity Meters",
+    "keywords": [
+        "meter", "meter reading", "electricity meter",
+        "previous reading", "current reading",
+        "consumption", "kwh", "digital meter"
+    ],
+    "text": (
+        "An electricity meter records cumulative electrical "
+        "energy consumption in kilowatt-hours (kWh). "
+        "To calculate consumption for a specific period, "
+        "subtract the previous meter reading from the current "
+        "meter reading. A single meter reading does not "
+        "represent monthly electricity consumption. "
+        "Users should verify readings extracted from photographs "
+        "before saving them."
+    )
+},
+{
+    "topic": "Electrical Power and Energy",
+    "keywords": [
+        "watts", "kilowatts", "kw", "kwh",
+        "power", "energy", "voltage", "amps",
+        "amperage", "conversion", "calculate"
+    ],
+    "text": (
+        "Watts and kilowatts measure electrical power. "
+        "One kilowatt equals 1000 watts. "
+        "Kilowatt-hours measure electrical energy consumed "
+        "over time. Energy consumption is calculated by "
+        "multiplying power in kilowatts by operating hours "
+        "and appliance quantity. "
+        "For example, a 100-watt television operating "
+        "for five hours consumes 0.5 kWh. "
+        "For single-phase AC appliances, estimated real "
+        "power can be calculated using voltage multiplied "
+        "by current and power factor."
+    )
+},
+{
+    "topic": "Understanding Electricity Bills",
+    "keywords": [
+        "jps", "electricity bill", "billing",
+        "electricity rate", "cost", "charges",
+        "jamaica", "monthly bill", "tariff"
+    ],
+    "text": (
+        "Electricity costs can be estimated by multiplying "
+        "energy consumption in kWh by the applicable "
+        "electricity rate per kWh. "
+        "However, an actual JPS bill may include additional "
+        "charges, adjustments, taxes and applicable fees. "
+        "Electricity rates may change over time. "
+        "Use the rate provided by the user rather than "
+        "inventing a current electricity rate. "
+        "Estimated appliance costs should not be presented "
+        "as exact electricity bills."
+    )
+},
+{
+    "topic": "Electrical Safety",
+    "keywords": [
+        "safety", "electrical hazard", "shock",
+        "sparks", "overload", "wiring", "fire",
+        "socket", "outlet", "surge", "electrician"
+    ],
+    "text": (
+        "Avoid overloading electrical outlets and extension "
+        "cords. Keep electrical equipment away from water. "
+        "Damaged cords, burning smells, sparks and unusually "
+        "hot outlets may indicate electrical hazards. "
+        "Stop using affected equipment and disconnect power "
+        "only when it is safe to do so. "
+        "Electrical repairs and wiring inspections should "
+        "be performed by qualified electricians. "
+        "Never touch fallen power lines or exposed live wires."
+    )
+},
+{
+    "topic": "Energy Reminders and Usage Monitoring",
+    "keywords": [
+        "reminder", "alert", "schedule", "monitor",
+        "turn off", "reduce usage", "energy saving",
+        "daily habits", "notification"
+    ],
+    "text": (
+        "Energy reminders can help households develop "
+        "consistent energy-saving habits. "
+        "Users can schedule reminders to switch off lights, "
+        "fans, televisions and other nonessential appliances "
+        "when they are no longer needed. "
+        "Regular meter readings can help identify changes "
+        "in household electricity consumption. "
+        "Essential appliances such as refrigerators should "
+        "not be switched off simply to reduce electricity costs. "
+        "In-app reminders do not necessarily provide "
+        "background notifications when the application is closed."
+    )
+}
 ]

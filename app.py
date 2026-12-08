@@ -11,6 +11,7 @@ from screens.energy_alerts import show_energy_alerts
 from services.notifications import check_energy_notifications
 from utils.navigation import sidebar
 from screens.meter_reading import show_meter_readings
+
 # -----------------------------------
 # APPLICATION CONFIGURATION
 # -----------------------------------
@@ -18,29 +19,16 @@ st.set_page_config(page_title="Household Energy Advisor", page_icon="⚡", layou
 # -----------------------------------
 # INITIALIZE APPLICATION STATE
 # -----------------------------------
+
 if "appliances" not in st.session_state:
     st.session_state.appliances = get_records("appliances")
 
-# # -----------------------------------
-# # SIDEBAR NAVIGATION
-# # -----------------------------------
-# st.sidebar.title("Energy Advisor")
-# st.sidebar.caption("Monitor your electricity usage")
-# st.sidebar.divider()
-# menu=st.sidebar.radio(
-#     "Main Menu",
-#     ["Home",
-#      "Energy Dashboard",
-#      "Appliance Manager",
-#      "Energy Calculator",
-#      "AI Energy Advisor"]
-# )
-# -----------------------------------
+
 # MENU MANIPULATION
-# -----------------------------------
+
 menu = sidebar()
 
-# check for energy reminders 
+# check for energy reminders
 check_energy_notifications()
 
 
@@ -64,10 +52,9 @@ elif menu == "Electrical Safety":
 
 elif menu == "Energy Alerts":
     show_energy_alerts()
-    
-elif menu == "Meter Readings":
-    show_meter_readings()    
 
+elif menu == "Meter Readings":
+    show_meter_readings()
 
 
 # -----------------------------------
